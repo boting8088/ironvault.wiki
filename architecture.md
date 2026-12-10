@@ -54,7 +54,7 @@ graph TD
 
 ## Quick Unlock（v2）
 
-Windows Hello 对固定挑战签名 → SHA-256 派生 PRF 密钥 → AES-GCM 包裹**最终保险库密钥**，密文缓存在 `config/quick-unlock-cache.json`；解锁时仍必须由 Hello 重新签名解封，明文最终密钥从不落盘（`src/quick-unlock.js:1` 起注释、`src/windows-hello.js:1` 起调用 Rust 助手 `bin/ironvault-hello-signer.exe`）。策略文件 `config/quick-unlock-policy.json` 只记录是否启用与主密码重认证周期，不含密钥（`src/config.js:120` 起）。v1 库返回 `QUICK_UNLOCK_V1` 拒绝启用（`src/engine.js:152` 起 `quickUnlock`、`:180` 起 `enableQuickUnlock`）。
+Windows Hello 对固定挑战签名 → SHA-256 派生 PRF 密钥 → AES-GCM 包裹**最终保险库密钥**，密文缓存在 `config/quick-unlock-cache.json`；解锁时仍必须由 Hello 重新签名解封，明文最终密钥从不落盘（`src/quick-unlock.js:1` 起注释、`src/windows-hello.js:1` 起调用 Rust 助手 `bin/ironvault-hello-signer.exe`；助手源码在 `tools/hello-signer/`，公开仓库不附二进制，需本机 `npm run build:hello` 生成）。策略文件 `config/quick-unlock-policy.json` 只记录是否启用与主密码重认证周期，不含密钥（`src/config.js:120` 起）。v1 库返回 `QUICK_UNLOCK_V1` 拒绝启用（`src/engine.js:152` 起 `quickUnlock`、`:180` 起 `enableQuickUnlock`）。
 
 ## 持久层文件格式
 
